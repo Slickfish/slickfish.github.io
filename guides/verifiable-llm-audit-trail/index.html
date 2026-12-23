@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to keep a verifiable audit trail of LLM calls | Talima</title>
+<meta name="description" content="A step-by-step guide to recording, sealing and verifying every LLM call, using an open verifier anyone can run offline. Free and open source.">
+<link rel="canonical" href="https://slickfish.github.io/guides/verifiable-llm-audit-trail/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#17130F">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Talima">
+<meta property="og:title" content="How to keep a verifiable audit trail of LLM calls | Talima">
+<meta property="og:description" content="A step-by-step guide to recording, sealing and verifying every LLM call, using an open verifier anyone can run offline. Free and open source.">
+<meta property="og:url" content="https://slickfish.github.io/guides/verifiable-llm-audit-trail/">
+<meta property="og:image" content="https://slickfish.github.io/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Talima: proof of what your AI was shown">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/archivo-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/archivo-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "How to keep a verifiable audit trail of LLM calls", "description": "A step-by-step guide to recording, sealing and verifying every LLM call, using an open verifier anyone can run offline. Free and open source.", "url": "https://slickfish.github.io/guides/verifiable-llm-audit-trail/", "mainEntityOfPage": "https://slickfish.github.io/guides/verifiable-llm-audit-trail/", "datePublished": "2026-12-23", "dateModified": "2026-12-23", "image": "https://slickfish.github.io/assets/img/og.png", "author": {"@type": "Organization", "name": "Talima", "url": "https://slickfish.github.io/"}, "publisher": {"@type": "Organization", "name": "Talima", "url": "https://slickfish.github.io/"}, "proficiencyLevel": "Beginner"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "How to keep a verifiable audit trail of LLM calls", "description": "A step-by-step guide to recording, sealing and verifying every LLM call, using an open verifier anyone can run offline. Free and open source.", "totalTime": "PT10M", "step": [{"@type": "HowToStep", "position": 1, "name": "Record every exchange", "text": "Run the Talima interceptor and give your agent the interceptor's address as its model endpoint.", "url": "https://slickfish.github.io/guides/verifiable-llm-audit-trail/#s1"}, {"@type": "HowToStep", "position": 2, "name": "Seal the records", "text": "The interceptor seals new records into a signed hash chain every five seconds and at shutdown.", "url": "https://slickfish.github.io/guides/verifiable-llm-audit-trail/#s2"}, {"@type": "HowToStep", "position": 3, "name": "Hand over one record", "text": "Export the record as a credential file, disclosing only the fields you choose, with your identity file.", "url": "https://slickfish.github.io/guides/verifiable-llm-audit-trail/#s3"}, {"@type": "HowToStep", "position": 4, "name": "Let them verify it", "text": "The other person runs the open verifier offline; it prints VERIFIED or names what failed.", "url": "https://slickfish.github.io/guides/verifiable-llm-audit-trail/#s4"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://slickfish.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Verifiable LLM audit trail", "item": "https://slickfish.github.io/guides/verifiable-llm-audit-trail/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is a verifiable audit trail the same as LLM observability?", "acceptedAnswer": {"@type": "Answer", "text": "No, and you can use both. Observability helps your team debug and measure. A verifiable audit trail is for showing an outsider what happened."}}, {"@type": "Question", "name": "Which providers and agents does it work with?", "acceptedAnswer": {"@type": "Answer", "text": "Any agent that can be given a base URL and speaks the Anthropic Messages API or an OpenAI-compatible chat API, including local servers such as Ollama. Desktop AI apps connect over MCP."}}, {"@type": "Question", "name": "Are API keys stored in the records?", "acceptedAnswer": {"@type": "Answer", "text": "No. A key passes through to your provider and is recorded by its header name and a short fingerprint only, never its value."}}, {"@type": "Question", "name": "Does the verifier need to be online?", "acceptedAnswer": {"@type": "Answer", "text": "No. It is a single Python program with no dependencies. It checks a file against the identity it is pinned to, on any machine, with no network."}}, {"@type": "Question", "name": "Is the conversation itself stored?", "acceptedAnswer": {"@type": "Answer", "text": "The request is kept in your own store so a decision can be reviewed. You can switch that off and keep only the hashes. A response is hashed and never kept."}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top dark">
+<div class="wrap">
+<a class="brand" href="../../"><img src="../../assets/img/mark-paper.svg" alt="" width="34" height="34">TALIMA</a>
+<nav class="nav" aria-label="Main">
+<a href="../../#how">How it works</a>
+<a href="../../guides/verifiable-llm-audit-trail/" aria-current="page">Guide</a>
+<a href="../../#standard">Logs and evidence</a>
+<a href="../../#faq">Questions</a>
+<a href="https://github.com/Slickfish/talima" class="hi">GitHub</a>
+</nav>
+</div>
+</header>
+<main id="main">
+<section class="rule ghead">
+<div class="wrap stack g24" style="padding-block:clamp(48px,6vw,72px)">
+<nav aria-label="Breadcrumb"><ol class="crumbs"><li><a href="../../">Home</a></li><li aria-hidden="true">/</li><li aria-current="page">Verifiable LLM audit trail</li></ol></nav>
+<p class="eye">Guide · 10 minute read · Updated <time datetime="2026-12-23">23 December 2026</time></p>
+<h1>How to keep a verifiable audit trail of LLM calls</h1>
+<p class="lede">A verifiable audit trail records what each model call was sent and what it returned, seals the record so a later change shows, and lets an outsider check it without trusting you. This guide sets one up in four steps with Talima, which is free and open source.</p>
+</div>
+</section>
+<figure class="band banner">
+<picture><source type="image/webp" srcset="../../assets/img/ziggurat-banner-700.webp 700w, ../../assets/img/ziggurat-banner-1200.webp 1200w, ../../assets/img/ziggurat-banner-2000.webp 2000w" sizes="100vw"><img src="../../assets/img/ziggurat-banner-1200.jpg" alt="The central staircase and terraces of the Great Ziggurat of Ur" width="2400" height="343"></picture>
+<figcaption><span>30°57′46″N 46°06′11″E</span><span>UR · ZIGGURAT · C. 2100 BCE</span><b>RECORD STILL STANDING</b></figcaption>
+</figure>
+
+<div class="wrap layout">
+<div class="rail">
+<aside class="toc">
+<p class="eye">On this page</p>
+<nav aria-label="On this page">
+<a href="#why">Why logs are not enough</a>
+<a href="#before">Before you start</a>
+<a href="#s1">1. Record every exchange</a>
+<a href="#s2">2. Seal the records</a>
+<a href="#s3">3. Hand over one record</a>
+<a href="#s4">4. Let them verify it</a>
+<a href="#limits">What this does not prove</a>
+<a href="#faq">Questions</a>
+</nav>
+</aside>
+<figure class="sidepic tall"><picture><source type="image/webp" srcset="../../assets/img/dunes-ripples-400.webp 400w, ../../assets/img/dunes-ripples-700.webp 700w, ../../assets/img/dunes-ripples-1200.webp 1200w" sizes="300px"><img src="../../assets/img/dunes-ripples-700.jpg" alt="Wind ripples across a sand dune, half in shadow" width="1717" height="2576" loading="lazy" decoding="async"></picture></figure>
+</div>
+
+<article class="art">
+<h2 id="why">Why logs are not enough</h2>
+<p>Most teams already log their model calls. The trouble starts when someone outside the team asks for proof: an auditor, a customer, a regulator. A log file can be edited, so they have to take your word that it was not.</p>
+<p>A verifiable record removes the need for your word. Each record carries a fingerprint (a hash) of what was sent and what came back, and the fingerprints are chained and signed. Change anything afterwards and the check fails.</p>
+
+<h2 id="before">Before you start</h2>
+<p>You need Python 3.11 or later and a copy of the project. The commands below are for Linux and macOS; the <a href="https://github.com/Slickfish/talima/blob/main/docs/INTERCEPTOR.md">interceptor's own page</a> gives the Windows forms.</p>
+<pre><code>git clone https://github.com/Slickfish/talima.git
+cd talima
+python3 -m venv .venv
+.venv/bin/pip install -r requirements.txt
+source .venv/bin/activate</code></pre>
+<div class="aside"><p>Want to see the verifier work first? The <a href="https://github.com/Slickfish/talima#quick-start-verify-the-test-vectors">quick start in the README</a> checks the project's own test records in two commands, with nothing installed.</p></div>
+
+<h2 id="s1">1. Record every exchange</h2>
+<p>Start the interceptor, telling it which provider to forward to and where to keep its records. Then give your agent the interceptor's address as its model endpoint. Your code stays as it is.</p>
+<pre><code># the provider to forward to, and a folder for the records
+export NEXUS_INTERCEPT_UPSTREAM=https://api.anthropic.com
+export NEXUS_INTERCEPT_DATA_ROOT=$HOME/talima-intercept-data
+python -m backend.intercept</code></pre>
+<p>It listens on <code>127.0.0.1:8790</code>. Point your agent there:</p>
+<pre><code># an agent that speaks the Anthropic Messages API, such as Claude Code
+export ANTHROPIC_BASE_URL=http://127.0.0.1:8790
+
+# an agent built on an OpenAI-compatible SDK
+export OPENAI_BASE_URL=http://127.0.0.1:8790/v1</code></pre>
+<p>For a local model, set the upstream to your model server instead, for example <code>http://127.0.0.1:11434</code> for Ollama. One interceptor forwards to one provider.</p>
+<p>The request is written down before it is sent. If it cannot be recorded, it is not sent, so there is never an answer without a record.</p>
+<div class="aside"><p>The project's own tests run against a stand-in provider, not a live one. <code>scripts/intercept_smoke.py</code> is the check you run yourself, with your own key, before you rely on it.</p></div>
+
+<h2 id="s2">2. Seal the records</h2>
+<p>There is nothing to do here: sealing is automatic. Every five seconds, and again at shutdown, the interceptor adds new records to a signed chain, like pressing a seal into wet clay.</p>
+<div class="trio">
+<div><b>HASH</b><span>A fingerprint of the bytes. One changed character gives a different fingerprint.</span></div>
+<div><b>CHAIN</b><span>Each block includes the one before it, so records cannot be quietly removed.</span></div>
+<div><b>SIGNATURE</b><span>Your instance signs each block with its own key, so the chain is tied to you.</span></div>
+</div>
+<p>To re-check your whole store at any time:</p>
+<pre><code>python -m backend.intercept verify</code></pre>
+
+<h2 id="s3">3. Hand over one record</h2>
+<p>When someone asks about a decision, find the record and export it as a credential: a single file. You choose which fields to reveal. Every other field stays sealed, and the proof still holds.</p>
+<pre><code>python -m backend.intercept list
+python -m backend.intercept identity --out identity.json
+python -m backend.intercept credential &lt;lineage id&gt; \
+  --disclose record_scope,model_id,request_hash,response_hash \
+  --out credential.json</code></pre>
+<p>Send them two files: <code>credential.json</code> and <code>identity.json</code>, which holds your instance's public key.</p>
+
+<h2 id="s4">4. Let them verify it</h2>
+<p>They run the open verifier on their own computer. It is one Python file with nothing else to install, and it needs no account, no network and nothing more from you.</p>
+<pre><code>python3 scripts/talima_verify.py credential.json --identity identity.json
+
+talima-verify: VERIFIED</code></pre>
+<p>If anything was changed, it prints the failure by name instead, for example a disclosed value that no longer matches its seal. Each release also ships the verifier as a ready-made program, <code>talima-verify</code>, for Windows, macOS and Linux.</p>
+
+<h2 id="limits">What this does not prove</h2>
+<div class="note">
+<p>A record proves what was sent, what came back, and that neither changed after sealing. It does not prove the answer was correct.</p>
+<p>A tool call is recorded as the model requested it and as your agent reported it, not as executed. An agent pointed somewhere else is not seen at all.</p>
+<p>A signature shows who sealed a record, not when. Dating a record takes an independent time-stamp, which <a href="https://github.com/Slickfish/talima/blob/main/docs/TALIMA_SPEC.md">the specification</a> covers.</p>
+</div>
+
+<h2 id="faq">Questions</h2>
+<div class="faq">
+<div><h3>Is a verifiable audit trail the same as LLM observability?</h3><p>No, and you can use both. Observability helps your team debug and measure. A verifiable audit trail is for showing an outsider what happened.</p></div>
+<div><h3>Which providers and agents does it work with?</h3><p>Any agent that can be given a base URL and speaks the Anthropic Messages API or an OpenAI-compatible chat API, including local servers such as Ollama. Desktop AI apps connect over MCP.</p></div>
+<div><h3>Are API keys stored in the records?</h3><p>No. A key passes through to your provider and is recorded by its header name and a short fingerprint only, never its value.</p></div>
+<div><h3>Does the verifier need to be online?</h3><p>No. It is a single Python program with no dependencies. It checks a file against the identity it is pinned to, on any machine, with no network.</p></div>
+<div><h3>Is the conversation itself stored?</h3><p>The request is kept in your own store so a decision can be reviewed. You can switch that off and keep only the hashes. A response is hashed and never kept.</p></div>
+</div>
+
+<div class="next">
+<a href="https://github.com/Slickfish/talima/blob/main/docs/INTERCEPTOR.md"><span class="eye">Go deeper</span><b>The interceptor's full reference</b></a>
+<a href="https://github.com/Slickfish/talima/blob/main/docs/TALIMA_SPEC.md"><span class="eye">The standard</span><b>Read the Talima specification</b></a>
+</div>
+</article>
+</div>
+</main>
+<footer class="foot dark">
+<div class="wrap">
+<span class="wm">TALIMA</span>
+<span class="mono">Open standard and verifier · <a href="https://github.com/Slickfish/talima/blob/main/LICENSE">Apache-2.0</a> · <a href="https://github.com/Slickfish/talima/releases/latest">Latest release</a></span>
+<p class="credit">Photographs of the Great Ziggurat of Ur are from <a href="https://commons.wikimedia.org/wiki/Category:Great_Ziggurat_of_Ur">Wikimedia Commons</a>, cropped and re-coloured. Dune photographs by Raouf Bedrani, Rafael Peier and Ze Paulo on <a href="https://unsplash.com">Unsplash</a>. Talima is an independent open-source project.</p>
+</div>
+</footer>
+</body>
+</html>
