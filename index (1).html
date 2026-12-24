@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Talima: tamper-evident AI audit trail and open verifier</title>
+<meta name="description" content="Record what your AI was shown and what it said, seal it, and let anyone verify it offline. An open standard and verifier, Apache-2.0, on your own machine.">
+<link rel="canonical" href="https://slickfish.github.io/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#17130F">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Talima">
+<meta property="og:title" content="Talima: tamper-evident AI audit trail and open verifier">
+<meta property="og:description" content="Record what your AI was shown and what it said, seal it, and let anyone verify it offline. An open standard and verifier, Apache-2.0, on your own machine.">
+<meta property="og:url" content="https://slickfish.github.io/">
+<meta property="og:image" content="https://slickfish.github.io/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Talima: proof of what your AI was shown">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/archivo-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/archivo-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Talima", "url": "https://slickfish.github.io/", "description": "Record what your AI was shown and what it said, seal it, and let anyone verify it offline. An open standard and verifier, Apache-2.0, on your own machine."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "Talima", "description": "An open record and verification standard for AI: a sealed record of what a model was shown and said, and a credential anyone can check offline.", "codeRepository": "https://github.com/Slickfish/talima", "license": "https://www.apache.org/licenses/LICENSE-2.0", "programmingLanguage": "Python", "url": "https://slickfish.github.io/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Talima", "applicationCategory": "DeveloperApplication", "operatingSystem": "Windows, macOS, Linux", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "license": "https://www.apache.org/licenses/LICENSE-2.0", "url": "https://slickfish.github.io/", "downloadUrl": "https://github.com/Slickfish/talima/releases/latest", "description": "Record what your AI was shown and what it said, seal it, and let anyone verify it offline. An open standard and verifier, Apache-2.0, on your own machine."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is an AI audit trail?", "acceptedAnswer": {"@type": "Answer", "text": "A record of what an AI system was given and what it answered, kept so that someone can review a decision later. A verifiable audit trail can also be checked for changes by a person outside your organisation, without trusting the people who kept it."}}, {"@type": "Question", "name": "Does my data leave my machine?", "acceptedAnswer": {"@type": "Answer", "text": "No. Talima runs where you run it and keeps its records in your own store. Nothing is sent to the project."}}, {"@type": "Question", "name": "Do I have to change my agent's code?", "acceptedAnswer": {"@type": "Answer", "text": "Usually one setting: the address your agent uses for its model. The interceptor passes each request through to your provider and records it on the way."}}, {"@type": "Question", "name": "Is Talima an LLM observability tool?", "acceptedAnswer": {"@type": "Answer", "text": "No. Observability tools help your own team debug and measure. Talima produces sealed records for someone who does not trust you yet, and it works beside the tools you already use."}}, {"@type": "Question", "name": "What does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "Nothing. Talima is open source under the Apache-2.0 licence, with no account and no hosted service."}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top dark">
+<div class="wrap">
+<a class="brand" href="./"><img src="assets/img/mark-paper.svg" alt="" width="34" height="34">TALIMA</a>
+<nav class="nav" aria-label="Main">
+<a href="#how">How it works</a>
+<a href="guides/verifiable-llm-audit-trail/">Guide</a>
+<a href="./#standard">Logs and evidence</a>
+<a href="./#faq">Questions</a>
+<a href="https://github.com/Slickfish/talima" class="hi">GitHub</a>
+</nav>
+</div>
+</header>
+<main id="main">
+<section class="hero dark" id="top">
+<canvas id="dunemesh" aria-hidden="true"></canvas>
+<div class="scrim"><div class="wrap"><div class="col">
+<p class="eye">Tamper-evident AI audit trail · Open standard</p>
+<h1>Proof of what your AI was shown.</h1>
+<p class="lede">Someone wants proof of what your AI was shown when it gave an answer. What do you hand them? Talima records every exchange, seals it, and gives them a record they can check themselves, offline, without trusting you or us.</p>
+<div class="row">
+<a class="btn" href="guides/verifiable-llm-audit-trail/">Read the 10-minute guide</a>
+<a class="btn ghost" href="https://github.com/Slickfish/talima">View on GitHub</a>
+</div>
+<p class="mono fine">Apache-2.0 · runs on your own machine · no account</p>
+</div></div></div>
+</section>
+
+<section aria-labelledby="story-h">
+<div class="wrap pad split">
+<div class="side stack g16">
+<p class="eye">The idea is 5,000 years old</p>
+<div class="tablet">
+<div class="cun" aria-hidden="true">𒁾𒊬 𒁾𒊬 𒁾𒊬 𒁾𒊬 𒁾𒊬 𒁾𒊬</div>
+<small>The signs read <i>dub-sar</i>: Sumerian for "scribe", literally "tablet writer".</small>
+<hr>
+<div class="mono" aria-hidden="true">record 42faad59<br>sealed in block 1,204<br>sha-256 9f2c…e41a<br>signature ed25519</div>
+<div class="stamp">VERIFIED</div>
+</div>
+</div>
+<div class="main stack g24 prose">
+<h2 class="h2" id="story-h">To change the record, you had to break the clay.</h2>
+<p>In ancient Sumer, an accountant sealed his counting tokens inside a hollow ball of clay and pressed the count into the outside. Anyone could read it. No one could change it without breaking the envelope, and a broken envelope told its own story.</p>
+<p>Talima is that envelope for an AI answer. What went in is sealed with the answer that came out. Break the seal and everyone can tell.</p>
+</div>
+</div>
+<figure class="band front">
+<picture><source type="image/webp" srcset="assets/img/ziggurat-front-700.webp 700w, assets/img/ziggurat-front-1200.webp 1200w, assets/img/ziggurat-front-2000.webp 2000w" sizes="100vw"><img src="assets/img/ziggurat-front-1200.jpg" alt="The Great Ziggurat of Ur in southern Iraq, seen from the front, with its three staircases" width="2400" height="1085" loading="lazy" decoding="async"></picture>
+<figcaption><span>30°57′46″N 46°06′11″E</span><span>UR · ZIGGURAT · C. 2100 BCE</span><b>RECORD STILL STANDING</b></figcaption>
+</figure>
+</section>
+
+<section id="how" aria-labelledby="how-h">
+<div class="wrap pad stack g48">
+<div class="stack g16"><p class="eye">How it works</p><h2 class="h2" id="how-h">Three parts. Each does one job.</h2></div>
+<div class="three">
+<article><p class="num">01 / RECORD</p><h3>The interceptor</h3><p>Sits between your agent and its model provider. Every request is written down before it is sent, and every answer when it arrives. For desktop AI apps, an MCP server keeps a record of each turn the app reports.</p></article>
+<article class="dark"><p class="num">02 / SEAL</p><h3>The chain</h3><p>Each record is reduced to SHA-256 hashes and joins a signed hash chain. Change one character later and the hash no longer matches. A trusted timestamp can date it.</p></article>
+<article><p class="num">03 / VERIFY</p><h3>The verifier</h3><p>One small open program. Hand someone a record and they check it on their own computer, offline. It prints VERIFIED, or names exactly what failed.</p></article>
+</div>
+</div>
+<figure class="band dunes">
+<picture><source type="image/webp" srcset="assets/img/dunes-wind-700.webp 700w, assets/img/dunes-wind-1200.webp 1200w, assets/img/dunes-wind-2000.webp 2000w" sizes="100vw"><img src="assets/img/dunes-wind-1200.jpg" alt="Wind lifting sand from the crest of a desert dune" width="2000" height="625" loading="lazy" decoding="async"></picture>
+</figure>
+</section>
+
+<section class="rule tint" aria-labelledby="doors-h">
+<div class="wrap pad stack g48">
+<div class="stack g16"><p class="eye">Where to start</p><h2 class="h2" id="doors-h">Two doors in.</h2></div>
+<div class="doors">
+<article class="door"><p class="eye">New to this</p><h3>"We use AI. Someone will ask us to prove what it did."</h3><p>For risk, audit, legal and leadership. Start with why an ordinary log is not proof, and what a verifiable AI record gives the person asking.</p><a class="more" href="guides/verifiable-llm-audit-trail/#why">Why logs are not enough →</a></article>
+<article class="door b"><p class="eye">Already running agents</p><h3>"I have logs. I need evidence."</h3><p>For engineers. Point your agent at the interceptor as its model endpoint and keep your code as it is. It speaks the Anthropic Messages API and OpenAI-compatible chat, so it sits in front of hosted providers and local servers such as Ollama. Desktop AI apps connect over MCP.</p><a class="more" href="guides/verifiable-llm-audit-trail/#s1">Set up a verifiable audit trail →</a></article>
+</div>
+</div>
+</section>
+
+<section class="dark" id="standard" aria-labelledby="std-h">
+<div class="fly">
+<canvas id="flyover" tabindex="0" role="img" aria-label="Animated wireframe flight: a drone approaches a stepped Sumerian temple, passes over it, circles and lands at its base looking up. After landing you can fly it yourself."></canvas>
+<div class="over"><div class="line">
+<p class="cap">Four thousand years on, the record still stands.</p>
+<div class="ctl">
+<p class="hud" id="fly-hud" aria-hidden="true">ALT 75 M · RANGE 330 M · APPROACH</p>
+<div class="btns">
+<button type="button" class="fbtn" id="fly-take" hidden>Take the controls</button>
+<button type="button" class="fbtn" id="fly-release" hidden>Release</button>
+<button type="button" class="fbtn alt" id="fly-replay" hidden>Replay flight</button>
+</div>
+<p class="help" id="fly-help" hidden>Hold and drag to fly · W A S D to move and turn · Q E to drop and climb</p>
+</div>
+</div></div>
+</div>
+<div class="wrap pad stack g48">
+<div class="stack g16"><p class="eye">Observability and evidence</p><h2 class="h2" id="std-h" style="max-width:16em">Logs tell you what happened. Evidence lets someone else check.</h2></div>
+<div class="pair">
+<div class="box"><h3>Observability tools</h3><p>Built for your team: traces, cost, latency, debugging. Keep using them. A log you can edit is a log an outsider has to take on trust.</p></div>
+<div class="box hi"><h3>Talima</h3><p>Built for the person who does not trust you yet: an auditor, a customer, a court. Sealed records, a signed chain, and a verifier they run themselves.</p></div>
+</div>
+<div class="proves">
+<div><h3>What a record proves</h3><p>That these are the bytes that were sent to the model and the bytes that came back, and that neither has changed since the record was sealed.</p></div>
+<div><h3>What it does not prove</h3><p>That the answer was true, or that a tool the AI asked for actually ran. We say so on every page, because evidence that overclaims is worthless.</p></div>
+</div>
+</div>
+</section>
+
+<section class="rule" id="faq" aria-labelledby="faq-h">
+<div class="wrap pad split">
+<div class="side stack g16" style="flex-basis:340px"><p class="eye">Questions</p><h2 class="h2" id="faq-h" style="font-size:clamp(28px,3.2vw,40px)">Asked first, answered plainly.</h2>
+<figure class="sidepic"><picture><source type="image/webp" srcset="assets/img/dunes-dusk-400.webp 400w, assets/img/dunes-dusk-700.webp 700w, assets/img/dunes-dusk-1200.webp 1200w" sizes="(max-width:900px) 100vw, 340px"><img src="assets/img/dunes-dusk-700.jpg" alt="Desert dunes fading into haze at dusk" width="2061" height="1855" loading="lazy" decoding="async"></picture></figure></div>
+<div class="main faq">
+<div><h3>What is an AI audit trail?</h3><p>A record of what an AI system was given and what it answered, kept so that someone can review a decision later. A verifiable audit trail can also be checked for changes by a person outside your organisation, without trusting the people who kept it.</p></div>
+<div><h3>Does my data leave my machine?</h3><p>No. Talima runs where you run it and keeps its records in your own store. Nothing is sent to the project.</p></div>
+<div><h3>Do I have to change my agent&#x27;s code?</h3><p>Usually one setting: the address your agent uses for its model. The interceptor passes each request through to your provider and records it on the way.</p></div>
+<div><h3>Is Talima an LLM observability tool?</h3><p>No. Observability tools help your own team debug and measure. Talima produces sealed records for someone who does not trust you yet, and it works beside the tools you already use.</p></div>
+<div><h3>What does it cost?</h3><p>Nothing. Talima is open source under the Apache-2.0 licence, with no account and no hosted service.</p></div>
+</div>
+</div>
+</section>
+
+<section class="close" aria-labelledby="close-h">
+<picture><source type="image/webp" srcset="assets/img/ziggurat-stairs-700.webp 700w, assets/img/ziggurat-stairs-1200.webp 1200w, assets/img/ziggurat-stairs-2000.webp 2000w" sizes="100vw"><img src="assets/img/ziggurat-stairs-1200.jpg" alt="" width="2400" height="868" loading="lazy" decoding="async"></picture>
+<div class="wrap">
+<h2 id="close-h">When they ask, have something to hand them.</h2>
+<a class="btn ink" href="guides/verifiable-llm-audit-trail/">Read the 10-minute guide</a>
+</div>
+</section>
+</main>
+<footer class="foot dark">
+<div class="wrap">
+<span class="wm">TALIMA</span>
+<span class="mono">Open standard and verifier · <a href="https://github.com/Slickfish/talima/blob/main/LICENSE">Apache-2.0</a> · <a href="https://github.com/Slickfish/talima/releases/latest">Latest release</a></span>
+<p class="credit">Photographs of the Great Ziggurat of Ur are from <a href="https://commons.wikimedia.org/wiki/Category:Great_Ziggurat_of_Ur">Wikimedia Commons</a>, cropped and re-coloured. Dune photographs by Raouf Bedrani, Rafael Peier and Ze Paulo on <a href="https://unsplash.com">Unsplash</a>. Talima is an independent open-source project.</p>
+</div>
+</footer>
+<script src="assets/site.js" defer data-three="assets/three.min.js"></script>
+</body>
+</html>
